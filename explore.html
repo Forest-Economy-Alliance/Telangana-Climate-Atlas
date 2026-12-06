@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore | Telangana Climate Atlas</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+  <a class="brand" href="index.html"><img src="assets/bipp.png" alt="ISB Bharti Institute of Public Policy" width="5235" height="1008"><span>Telangana Climate Atlas</span></a>
+  <nav aria-label="Sections">
+    <a href="climate.html">Climate</a>
+    <a href="vulnerability.html">Vulnerability</a>
+    <a href="economy.html">Economy</a>
+    <a href="explore.html">Explore</a>
+  </nav>
+</div></header>
+<main id="main">
+<h1>What do you want to see?</h1>
+<p class="lede">Choose what goes on each axis and the chart appears below. For the full story with every chart, open a section from the menu.</p>
+<div class="seg topics" id="topics" role="group" aria-label="Topic"><button type="button" value="climate">Climate</button><button type="button" value="vulnerability">Vulnerability</button><button type="button" value="economy">Economy</button></div>
+<div class="ask" id="ask"></div>
+<div class="panel">
+  <div class="controls" id="c-climate" hidden>
+    <div class="f"><label for="cy">Y axis</label><select id="cy"></select></div>
+    <div class="f"><label for="cx">X axis</label><select id="cx"></select></div>
+    <div class="f" id="f-cp"><label for="cp">Place</label><select id="cp"></select></div>
+    <div class="f" id="f-cq"><label for="cq">Compare with</label><select id="cq"></select></div>
+    <div class="f" id="f-ct"><label for="ct">Period</label><select id="ct"></select></div>
+  </div>
+  <div class="controls" id="c-economy" hidden>
+    <div class="f"><label for="y">Y axis</label><select id="y"></select></div>
+    <div class="f"><label for="x">X axis</label><select id="x"></select></div>
+    <div class="f" id="f-e"><label for="e">Show</label><select id="e"><option value="T">State total</option><option value="G">Three sector groups</option><option value="S">Sectors I choose</option></select></div>
+    <div class="f" id="f-yr" hidden><label for="yr">Year: <span id="yrv"></span></label><input type="range" id="yr" step="1"></div>
+    <div class="f full" id="f-s" role="group" aria-labelledby="sl"><span class="lab" id="sl">Scenario</span><div class="checks" id="s">
+      <label><input type="checkbox" value="ssp245">SSP2-4.5, middle of the road</label>
+      <label><input type="checkbox" value="ssp585">SSP5-8.5, worst case</label>
+    </div></div>
+    <div class="f full" id="f-sec" role="group" aria-labelledby="secl" hidden><span class="lab" id="secl">Sectors (up to 5)</span><div class="checks sectors" id="sec"></div></div>
+  </div>
+  <div class="stage" id="chart"></div>
+</div>
+</main>
+<script src="data/economy.js"></script>
+<script src="assets/charts.js"></script>
+<script src="data/climate.js"></script>
+<script src="data/vulnerability.js"></script>
+<script src="assets/climate-lib.js"></script>
+<script src="assets/vulnerability-lib.js"></script>
+<script src="assets/explore.js"></script>
+<script src="assets/explore-climate.js"></script>
+<script src="assets/analytics-config.js"></script>
+<script src="assets/analytics.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telangana Climate Atlas</title>
+<meta name="description" content="An interactive atlas of climate hazards, social vulnerability and economic losses across Telangana's 620 mandals, with projections to 2047.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+  <a class="brand" href="index.html" aria-current="page"><img src="assets/bipp.png" alt="ISB Bharti Institute of Public Policy" width="5235" height="1008"><span>Telangana Climate Atlas</span></a>
+  <nav aria-label="Sections">
+    <a href="climate.html">Climate</a>
+    <a href="vulnerability.html">Vulnerability</a>
+    <a href="economy.html">Economy</a>
+    <a href="explore.html">Explore</a>
+  </nav>
+</div></header>
+<main id="main" class="home">
+
+<section class="hero">
+  <h1>Telangana Climate Atlas</h1>
+  <p class="lede">An interactive atlas of how Telangana&rsquo;s climate has changed since 1981 and how it could change up to 2047. It also shows who is most exposed across the state&rsquo;s 620 mandals and what warming could cost the economy. Everything here is a live chart or map, not a static report.</p>
+  <p class="by">Prepared by the Bharti Institute of Public Policy, Indian School of Business.</p>
+</section>
+
+<h2 class="h">Three sections</h2>
+<div class="cards">
+  <a class="card" href="climate.html">
+    <h3>Climate</h3>
+    <p>Heat, rain, drought and floods, observed since 1981, and projections to 2047 under two warming scenarios.</p>
+    <div class="num" id="n-climate"></div>
+    <ul><li>Heat stress and very hot days</li><li>Monsoon rain and extreme 3-day rain</li><li>Drought years and flooded land</li><li>Model agreement and range for each projection</li></ul>
+    <span class="go">Open Climate</span>
+  </a>
+  <a class="card" href="vulnerability.html">
+    <h3>Vulnerability</h3>
+    <p>Who lives in each mandal, what they can fall back on, and where hazards and vulnerability meet.</p>
+    <div class="num" id="n-vuln"></div>
+    <ul><li>Scheduled Caste and Tribe population</li><li>Self-help groups, bank branches and rural roads</li><li>Groundwater, irrigation, forest and terrain</li><li>Night-time light as a sign of activity</li></ul>
+    <span class="go">Open Vulnerability</span>
+  </a>
+  <a class="card" href="economy.html">
+    <h3>Economy</h3>
+    <p>How much lower Telangana&rsquo;s gross state value added (GSVA) could be with further warming, by sector, up to 2046-47.</p>
+    <div class="num" id="n-econ"></div>
+    <ul><li>The GSVA gap and yearly loss</li><li>All 20 sectors and three sector groups</li><li>The range from low to high warming</li><li>Temperature observed since 1990 and projected</li></ul>
+    <span class="go">Open Economy</span>
+  </a>
+</div>
+
+<h2 class="h">What you can do</h2>
+<div class="dos">
+  <div><h3>Pick a place</h3><p>Choose the state, a zone or any of the 33 districts. Every number, chart and map on the page follows your choice.</p></div>
+  <div><h3>Click a mandal</h3><p>Hover over any map to read a mandal&rsquo;s value. Click it to switch the page to its district.</p></div>
+  <div><h3>Compare scenarios</h3><p>See projections side by side for the middle-of-the-road and worst-case warming scenarios.</p></div>
+  <div><h3>Build your own chart</h3><p>In Explore, choose what goes on each axis: a map, a ranking, a trend over time, or one measure against another.</p></div>
+  <div><h3>Check the numbers</h3><p>Every chart has a table view, and you can download its data as CSV or the chart as an image.</p></div>
+  <div><h3>Share what you see</h3><p>The address keeps your choices, so a copied link opens exactly the same view.</p></div>
+</div>
+
+<h2 class="h">Reading the atlas</h2>
+<dl class="terms">
+  <div><dt>Mandals</dt><dd>Telangana&rsquo;s 620 sub-districts. Maps show each one, and district and state values are worked out from them.</dd></div>
+  <div><dt>CURE, PURE and RARE</dt><dd>Core urban (40 mandals), peri-urban (47) and rural and agricultural (533) zones, built from whole mandals.</dd></div>
+  <div><dt>Scenarios</dt><dd>SSP2-4.5 is a middle-of-the-road path for global emissions. SSP5-8.5 is the worst case.</dd></div>
+  <div><dt>Periods</dt><dd>Observed: 1981 to 2020 or later. Baseline for projections: 1985&ndash;2014. Projected: 2027&ndash;2047.</dd></div>
+</dl>
+<p class="srcs">Data come from CHIRPS rainfall, ERA5-Land heat stress, the Global Flood Database, 15 NEX-GDDP-CMIP6 climate models, Census 2011 and the 2024 Telangana SEEEPC survey, state departments, and MoSPI national accounts. Each section ends with its method, limits and sources.</p>
+
+<section class="cta">
+  <div>
+    <h2>Ask your own question</h2>
+    <p>Pick any two measures and see how they relate across districts, zones or mandals.</p>
+  </div>
+  <a class="btn" href="explore.html">Explore the data</a>
+</section>
+
+</main>
+<script src="data/climate.js"></script>
+<script src="data/vulnerability.js"></script>
+<script src="data/economy.js"></script>
+<script>
+/* headline numbers come from the same data files as the sections */
+(function () {
+  const P = window.CLIMATE.proj.hot.p, E = window.ECONOMY, last = a => a[a.length - 1], f1 = v => v.toFixed(1), pc = v => Math.abs(100 * v).toFixed(1) + "%";
+  const put = (id, big, small) => { const e = document.getElementById(id); e.innerHTML = ""; const b = document.createElement("b"), s = document.createElement("span"); b.textContent = big; s.textContent = small; e.append(b, s); };
+  put("n-climate", `${f1(P.base[0])} → ${f1(P.near[0])} hot days`, `a year above 40°C, from 1985–2014 to 2027–2047 under SSP2-4.5 (${f1(P.near5[0])} under SSP5-8.5).`);
+  put("n-vuln", `${f1(window.VULN.p.scst[0])}%`, "of people belong to Scheduled Castes or Tribes, 2024 estimate. The share passes half in some districts.");
+  put("n-econ", `${pc(last(E.ssp245.total.gap))} to ${pc(last(E.ssp585.total.gap))} lower`, "GSVA in 2046-47 than with no further warming, under SSP2-4.5 and SSP5-8.5.");
+})();
+</script>
+<script src="assets/analytics-config.js"></script>
+<script src="assets/analytics.js"></script>
+</body>
+</html>

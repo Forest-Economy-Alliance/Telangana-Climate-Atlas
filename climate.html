@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Climate | Telangana Climate Atlas</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+  <a class="brand" href="index.html"><img src="assets/bipp.png" alt="ISB Bharti Institute of Public Policy" width="5235" height="1008"><span>Telangana Climate Atlas</span></a>
+  <nav aria-label="Sections">
+    <a href="climate.html" aria-current="page">Climate</a>
+    <a href="vulnerability.html">Vulnerability</a>
+    <a href="economy.html">Economy</a>
+    <a href="explore.html">Explore</a>
+  </nav>
+</div></header>
+<main id="main">
+<h1>Climate hazards</h1>
+<p class="lede">How heat, rain, drought and floods have changed across Telangana&rsquo;s 620 mandals since 1981, and what climate models project up to 2047.</p>
+<div class="bar">
+  <div class="f row"><label for="place">Place</label><select id="place"></select></div>
+  <span class="what">Or click a mandal on any map to see its district.</span>
+</div>
+<div class="report">
+<aside class="toc"><nav id="toc" aria-label="On this page"></nav></aside>
+<div>
+<div class="stats" id="stats"></div>
+<div id="body"></div>
+
+<section class="sec" id="method"><h2>Method and limits</h2><div class="prose">
+<h3>Observed hazards</h3>
+<p>Two 20-year periods are compared: 1981&ndash;2000 and 2001&ndash;2020. Mandal maps show the median year of each period. Extreme 3-day rain shows the average, because the median is zero in many mandals. Drought shows the number of drought years. The value for a place is the average over its grid points, worked out for each year.</p>
+<h3>Projections</h3>
+<p>Daily output of 15 NEX-GDDP-CMIP6 models. For each grid point and year the median of the models is taken, then the average over the years of a period. A mandal takes the value of its nearest grid point. A state, zone or district shows its median grid point. A district with no grid point inside it takes the nearest one.</p>
+<h3>Yearly charts</h3>
+<p>Hot days, warm nights, monsoon rainfall and rainy days show the value for each year as a thin line and a 5-year centred average as a thick line. At 2027 and 2047 the average uses fewer years. Very hot days and extreme 3-day rain are too rare for a trend, so they are shown as a bar for each year with no smoothing. These two use the average of the grid points, because the median is often zero, so their yearly bars sit higher than the period figures.</p>
+<h3>Zones</h3>
+<p>CURE (core urban), PURE (peri-urban) and RARE (rural and agricultural) are built from whole mandals: 40, 47 and 533.</p>
+<h3>Limits</h3>
+<ul>
+<li>Projections are shown up to 2047 only.</li>
+<li>There are no projections of drought, floods, WBGT or UTCI.</li>
+<li>Projections have a 27 km grid. They show broad patterns and not differences between neighbouring mandals. CURE holds only two grid points.</li>
+<li>Models differ widely on rain. Read the model agreement and the range next to each median.</li>
+<li>Observed and projected figures come from different datasets and baselines. They should not be joined into one line.</li>
+<li>Observed rainfall for Nampally (Hyderabad) and Balanagar (Medchal-Malkajgiri) comes from the nearest grid point, because the source table has no value for them.</li>
+<li>The flood record covers satellite-detected events only. Short floods and floods under cloud can be missed.</li>
+</ul></div></section>
+
+<section class="sec" id="sources"><h2>Sources</h2><div class="prose"><ul>
+<li>Rainfall: CHIRPS v3 daily rainfall, Climate Hazards Center, University of California, Santa Barbara.</li>
+<li>Heat stress: WBGT and UTCI from ERA5-Land, Copernicus Climate Change Service.</li>
+<li>Drought: 4-month Standardized Precipitation-Evapotranspiration Index for September.</li>
+<li>Floods: Global Flood Database v1 (Tellman et al.), from MODIS satellite images.</li>
+<li>Projections: Thrasher, B. et al. (2022). NASA Global Daily Downscaled Projections, CMIP6. <i>Scientific Data</i>, 9, 262. <a href="https://doi.org/10.1038/s41597-022-01393-4">doi.org/10.1038/s41597-022-01393-4</a></li>
+<li>Boundaries: Survey of India sub-districts (620 mandals).</li>
+</ul></div></section>
+</div></div>
+</main>
+<script src="data/climate.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/climate-lib.js"></script>
+<script src="assets/climate.js"></script>
+<script src="assets/analytics-config.js"></script>
+<script src="assets/analytics.js"></script>
+</body>
+</html>

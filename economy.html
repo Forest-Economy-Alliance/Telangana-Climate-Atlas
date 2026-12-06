@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Economy | Telangana Climate Atlas</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div>
+  <a class="brand" href="index.html"><img src="assets/bipp.png" alt="ISB Bharti Institute of Public Policy" width="5235" height="1008"><span>Telangana Climate Atlas</span></a>
+  <nav aria-label="Sections">
+    <a href="climate.html">Climate</a>
+    <a href="vulnerability.html">Vulnerability</a>
+    <a href="economy.html" aria-current="page">Economy</a>
+    <a href="explore.html">Explore</a>
+  </nav>
+</div></header>
+<main id="main">
+<h1>Climate impacts on the economy</h1>
+<p class="lede">How much smaller Telangana&rsquo;s economy (gross state value added, GSVA) would be by 2046-47 if warming continues, compared with no further warming after 2027. Covers 20 sectors and two warming scenarios.</p>
+<div class="bar">
+  <div class="seg" role="group" aria-label="Scenario"><button type="button" value="ssp245">SSP2-4.5</button><button type="button" value="ssp585">SSP5-8.5</button><button type="button" value="both">Compare both</button></div>
+  <span class="what" id="what" aria-live="polite"></span>
+</div>
+<div class="report">
+<aside class="toc"><nav id="toc" aria-label="On this page"></nav></aside>
+<div>
+<div class="stats" id="stats"></div>
+<div id="body"></div>
+
+<section class="sec" id="method"><h2>Method and limits</h2><div class="prose">
+<h3>What is compared</h3>
+<p>Two futures with the same simple trend growth: one where warming stops after 2027, and one that warms along the chosen scenario. The gap between them is the result. The model makes no claim about how fast the economy will actually grow.</p>
+<h3>No-climate path</h3>
+<p>Published GSVA up to 2024-25. 2025-26 and 2026-27 grow at each sector&rsquo;s 2014-15 to 2024-25 rate. From 2027-28 each sector grows at that rate with the drag of past warming removed.</p>
+<h3>Warming</h3>
+<p>The warming rate is the slope of an ordinary least squares (OLS) line fitted to Telangana&rsquo;s annual mean temperature for 2027 to 2047. The temperature for each year is the median of 15 NEX-GDDP-CMIP6 models. The slope is 0.025&deg;C a year under SSP2-4.5 and 0.060&deg;C a year under SSP5-8.5. The temperature chart shows this fitted line next to the yearly values.</p>
+<p>Low and high use the 90% confidence interval of the slope: 0.014 to 0.036&deg;C a year under SSP2-4.5 and 0.050 to 0.069&deg;C under SSP5-8.5. This interval reflects year-to-year noise in the median and not the spread between models.</p>
+<h3>Reading the charts</h3>
+<p>In the GSVA gap and GSVA lost charts, each bar uses the central slope and the whiskers use the low and high slope. Bars start in 2027-28, the first year of warming in the model.</p>
+<h3>Sensitivity to heat</h3>
+<p>Output lost for each extra 1&deg;C at Telangana&rsquo;s temperature, from Jain, O&rsquo;Sullivan and Taraz (2020): primary 8.0%, secondary 1.8%, tertiary 1.7%. Every sector takes its group&rsquo;s value.</p>
+<h3>Links between sectors</h3>
+<p>A Ghosh input-output model passes each sector&rsquo;s loss on to the sectors that buy from it, using the Telangana block of the 2019 India multi-regional input-output (MRIO) table.</p>
+<h3>Limits</h3>
+<ul>
+<li>Rupee figures are in current prices, so they include inflation and look large by 2046-47. The percentage gap does not depend on the price basis.</li>
+<li>The secondary-sector coefficient is not statistically significant in the source paper.</li>
+<li>The source paper finds that a hotter year lowers output in that year, with no permanent effect on growth. Applying the loss to each year of warming is a modelling assumption.</li>
+<li>The model has fixed shares and no substitution, so the spillover between sectors is an upper bound. Trade with other states is not modelled.</li>
+<li>The 2025-26 official figures are provisional and are not used as actuals.</li>
+</ul></div></section>
+
+<section class="sec" id="sources"><h2>Sources</h2><div class="prose"><ul>
+<li>Jain, A., O&rsquo;Sullivan, R. and Taraz, V. (2020). Temperature and economic activity: evidence from India. <i>Journal of Environmental Economics and Policy</i>, 9(4), 430-446. <a href="https://doi.org/10.1080/21606544.2020.1727776">doi.org/10.1080/21606544.2020.1727776</a></li>
+<li>Hersbach, H. et al. (2020). The ERA5 global reanalysis. <i>Quarterly Journal of the Royal Meteorological Society</i>, 146, 1999-2049.</li>
+<li>Thrasher, B. et al. (2022). NASA Global Daily Downscaled Projections, CMIP6. <i>Scientific Data</i>, 9, 262. <a href="https://doi.org/10.1038/s41597-022-01393-4">doi.org/10.1038/s41597-022-01393-4</a></li>
+<li>O&rsquo;Neill, B. et al. (2016). The Scenario Model Intercomparison Project (ScenarioMIP) for CMIP6. <i>Geoscientific Model Development</i>, 9, 3461-3482.</li>
+<li>Riahi, K. et al. (2017). The Shared Socioeconomic Pathways and their energy, land use, and greenhouse gas emissions implications. <i>Global Environmental Change</i>, 42, 153-168.</li>
+<li>Zheng et al. (2026). India multi-regional input-output tables, 2011-2019. <i>Scientific Data</i>, 13, 947. <a href="https://doi.org/10.1038/s41597-026-07227-x">doi.org/10.1038/s41597-026-07227-x</a></li>
+<li>MoSPI / NSO: state GSVA by industry, current and constant (2011-12) prices.</li>
+<li>Ghosh, A. (1958). Input-output approach in an allocation system. <i>Economica</i>, 25(97), 58-64.</li>
+<li>Miller, R. and Blair, P. (2009). <i>Input-Output Analysis</i>, 2nd ed., Cambridge University Press.</li>
+</ul></div></section>
+</div></div>
+</main>
+<script src="data/economy.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/economy.js"></script>
+<script src="assets/analytics-config.js"></script>
+<script src="assets/analytics.js"></script>
+</body>
+</html>
