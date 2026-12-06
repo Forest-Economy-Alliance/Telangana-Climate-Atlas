@@ -27,7 +27,7 @@
       short: v => Math.abs(v) >= 1e5 ? "₹" + IN(v / 1e5, 2) + " lakh cr" : "₹" + IN(v) + " cr",
       tick: (v, m, s) => m >= 1e5 ? IN(v / 1e5, dec(s / 1e5)) : IN(v)
     },
-    temp: { unit: () => "°C", val: v => v.toFixed(2) + "°C", tick: (v, m, s) => neg(v.toFixed(Math.max(1, dec(s)))), u: "°C" }
+    temp: { unit: () => "°C", val: v => v.toFixed(1) + "°C", tick: (v, m, s) => neg(v.toFixed(Math.max(1, dec(s)))), u: "°C" }
   };
   // plain units: [digits, unit on the axis, unit after a value]
   Object.entries({
@@ -37,6 +37,7 @@
     crl: [0, "crore litres a year", " crore litres"], ha: [0, "hectares", " ha"], lha: [2, "lakh hectares", " lakh ha"], m3: [0, "m³ per hectare", " m³/ha"], lpcd: [1, "litres per person per day", " litres"], ppl: [0, "people", " people"], cnt: [0, "mandals", ""],
     rha: [0, "₹ per hectare", " per ha", "₹"], kl: [2, "₹ per 1,000 litres", "", "₹"], rcr: [1, "₹ crore a year", " crore", "₹"]
   }).forEach(([k, [d, u, a, pre = ""]]) => K[k] = { unit: () => u, u, val: v => v == null ? "Not applicable" : (v < 0 && pre ? "−" : "") + pre + IN(pre ? Math.abs(v) : v, d) + a, tick: (v, m, s) => IN(v, dec(s)) });
+  K.km2.val = v => v == null ? "Not applicable" : IN(v, Math.abs(v) >= 100 ? 0 : 1) + " km²"; // whole km² once areas are large
   const signed = (k, v) => (v > 0 ? "+" : "") + K[k].val(v);
   const short = (k, v) => (K[k].short || K[k].val)(v);
 
