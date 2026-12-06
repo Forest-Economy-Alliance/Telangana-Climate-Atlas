@@ -243,3 +243,5 @@ tr.strong > * { font-weight: 600; background: var(--page) }
   .cta { padding: 24px 20px }
   .btn { width: 100% ; justify-content: center }
 }
+.stat .d.note { margin-top: 6px; font-size: 12px; font-style: italic }
+.fnote { font-size: 12.5px; color: var(--ink2); font-style: italic; margin: 10px 0 0; line-height: 1.45 }

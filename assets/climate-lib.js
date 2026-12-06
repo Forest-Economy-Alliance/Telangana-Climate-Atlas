@@ -97,9 +97,12 @@
   const projLegend = S => S.map(s => ({ name: (s === "ssp245" ? "SSP2-4.5" : "SSP5-8.5") + ": thick line is the 5-year trend, thin line each year", color: C[s] })).concat({ name: "1985–2014 average (dashed)", color: "#525f68" });
   const barLegend = S => S.map(s => ({ name: s === "ssp245" ? "SSP2-4.5" : "SSP5-8.5", color: C[s] })).concat({ name: "1985–2014 average (dashed)", color: "#525f68" });
   const mean = a => a.reduce((t, x) => t + x, 0) / a.length;
+  // projections sit on a 0.25° grid: say how many grid cells each place has, and warn where there are very few (CURE)
+  const cellName = p => `${D.places[p].n} (n = ${D.cells[p]}${p === 1 ? " cells, indicative only" : ""})`;
+  const CURE_NOTE = "Note: CURE spans only two 0.25° (about 28 km) CMIP6 projection grid cells, around the Hyderabad core, so treat CURE projection figures as indicative only. Coarse CMIP6 grids also do not resolve urban heat-island effects. This applies to the CMIP6 projections; the observed CHIRPS and SPEI (0.05°) and ERA5-Land (0.1°) data are finer.";
   function projBars(k, ps, pers = Object.keys(PP)) {
     const M = PROJ[k], q = D.proj[k].p;
-    return { type: "hbar", head: "Place", kind: M.kind, cats: ps.map(p => ({ name: D.places[p].n })), series: pers.map(t => ({ name: PP[t].name, color: PP[t].color, values: ps.map(p => q[t][p]) })) };
+    return { type: "hbar", head: "Place", kind: M.kind, cats: ps.map(p => ({ name: cellName(p) })), series: pers.map(t => ({ name: PP[t].name, color: PP[t].color, values: ps.map(p => q[t][p]) })) };
   }
   // ---------- figures used on both pages; ps: one or two places
   const who = ps => ps.map(p => D.places[p].n).join(" and ");
@@ -127,9 +130,9 @@
     return {
       title: `${M.name} each year, ${who(ps)}, 2027 to 2047`,
       sub: `${M.def} ` + (M.avg
-        ? `Average of the grid points in the place, because in most years most grid points have none. ` + ps.map(p => { const s = D.proj[k].s, f = v => K[M.kind].val(+mean(v).toFixed(2)); return `${D.places[p].n}, average of 2027–2047: ${f(s.ssp245[p])} under SSP2-4.5 and ${f(s.ssp585[p])} under SSP5-8.5, against ${f(s.base[p])} in 1985–2014.`; }).join(" ") + " Figures elsewhere on this page use the median grid point, as in the Atlas, so they can be lower."
+        ? `Average of the grid points in the place, because in most years most grid points have none. ` + ps.map(p => { const s = D.proj[k].s, f = v => K[M.kind].val(+mean(v).toFixed(2)); return `${D.places[p].n}, average of 2027–2047: ${f(s.ssp245[p])} under SSP2-4.5 and ${f(s.ssp585[p])} under SSP5-8.5, against ${f(s.base[p])} in 1985–2014.`; }).join(" ")
         : "Median of the grid points in the place.") + (ps.length > 1 ? " Both panels use the same scale." : ""),
-      legend: (M.avg ? barLegend : projLegend)(["ssp245", "ssp585"]), source: SRC.proj, plots
+      legend: (M.avg ? barLegend : projLegend)(["ssp245", "ssp585"]), source: SRC.proj, note: ps.includes(1) ? CURE_NOTE : "", plots
     };
   }
   const six = scale([0, 6], WET).colors.slice(-6), floodScale = { step: .5, edges: [.5, 1, 2, 5, 10], colors: six, zero: 1 }, floodCount = { step: 1, edges: [1, 2, 3, 4, 6], colors: six, zero: 1 }; // zero gets its own grey
@@ -139,5 +142,5 @@
     D.places.forEach((p, i) => { if (p.t === t) { const o = CH.h("option", null, p.n); o.value = i; g.append(o); } });
     return g;
   });
-  window.CLI = { obsFigure, floodFigure, projFigure, floodScale, floodCount, placeGroups, D, OBS, FLOOD, PROJ, OP, PP, SRC, srcOf, NAMES, outline, minus, years, map, obsMaps, obsYears, projMaps, projYears, projLegend, projBars, COL, WET };
+  window.CLI = { CURE_NOTE, cellName, obsFigure, floodFigure, projFigure, floodScale, floodCount, placeGroups, D, OBS, FLOOD, PROJ, OP, PP, SRC, srcOf, NAMES, outline, minus, years, map, obsMaps, obsYears, projMaps, projYears, projLegend, projBars, COL, WET };
 })();

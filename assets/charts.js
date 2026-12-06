@@ -527,7 +527,7 @@
     const all = [...v, ...(s.domain || [])], T = ticks(Math.min(0, ...all), Math.max(0, ...all), s.type === "hbar" ? 5 : s.mini ? 3 : 6);
     return K[s.kind].unit(Math.max(Math.abs(T.lo), Math.abs(T.hi)));
   }
-  /* figure: {title, sub, source, legend:[{name,color}], plots:[spec], cols, h} */
+  /* figure: {title, sub, note (footnote under the plots), source, legend:[{name,color}], plots:[spec], cols, h} */
   function figure(f) {
     const fig = h("figure", "fig"), head = h("figcaption"), g = h("div", "plots" + (f.plots.length > 1 ? " c" + (f.cols || 2) : "")), tabs = [];
     fig.dataset.kind = [...new Set(f.plots.map(s => s.type))].join("+"); // read by analytics.js
@@ -548,6 +548,7 @@
       tabs.push([s.cap || f.title, tableOf(s)]);
     });
     fig.append(g);
+    if (f.note) fig.append(h("p", "fnote", f.note));
     const foot = h("div", "figfoot"), act = h("div", "acts"), tb = h("button", null, "Table"), c = h("button", null, "CSV"), p = h("button", null, "Image");
     [[tb, "Show the numbers"], [c, "Download the numbers"], [p, "Download as a PNG image"]].forEach(([b, t]) => { b.type = "button"; b.title = t; act.append(b); });
     tb.setAttribute("aria-expanded", "false");

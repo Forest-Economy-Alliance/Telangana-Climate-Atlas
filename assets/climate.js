@@ -37,7 +37,8 @@
   function obsText(k) {
     const M = OBS[k], q = D.obs[k].p, a = q.a[place], b = q.b[place];
     const how = M.sk ? "on average across the area" : M.avg ? "average of the 20 years" : "median of the 20 years";
-    return `${nm()}: ${v(M.kind, a)} in 1981–2000 and ${v(M.kind, b)} in 2001–2020 (${how}).`;
+    const from = /^(wbgt|utci)/.test(k) ? "ERA5-Land, 0.1° grid" : /^dr/.test(k) && k !== "dry" ? "SPEI, 0.05° grid" : "CHIRPS v3, 0.05° grid";
+    return `${nm()}: ${v(M.kind, a)} in 1981–2000 and ${v(M.kind, b)} in 2001–2020 (${how}). Observed, ${from}.`;
   }
   body.append(h("h2", "part", "What has been observed"));
   OSEC.forEach(S => {
@@ -76,7 +77,7 @@
     slot(s, () => {
       const t = q.p, f = x => v(M.kind, x[place]), up = q.spread;
       return say(`${nm()}, SSP2-4.5: ${f(t.base)} in 1985–2014, ${f(t.near)} in 2027–2047. Under SSP5-8.5: ${f(t.near5)} in 2027–2047. ` +
-        `An increase by 2027–2047 shows in ${up.near.up[place]} of 15 models under SSP2-4.5 and ${up.near5.up[place]} of 15 under SSP5-8.5.`);
+        `An increase by 2027–2047 shows in ${up.near.up[place]} of 15 models under SSP2-4.5 and ${up.near5.up[place]} of 15 under SSP5-8.5.` + (M.avg ? " " + rare(k) : ""));
     });
     s.append(figure({ title: `${M.name}: change from 1985–2014, by mandal`, sub: M.def + " Both maps share one colour scale.", source: L.SRC.proj, cols: 2, plots: L.projMaps(k, opts) }));
     slot(s, () => figure(L.projFigure(k, [place])));
@@ -84,18 +85,36 @@
       const up = q.spread, r = p => `${signed(M.kind, up[p].lo[place])} to ${signed(M.kind, up[p].hi[place])}`, p = L.projBars(k, zones());
       return figure({
         title: `${M.name} by zone` + (place > 3 ? ` and in ${nm()}` : ""),
-        sub: `Median grid point, average of the years. Range of the change across the 15 models in ${nm()} (average grid point, 10th to 90th percentile): ${r("near")} under SSP2-4.5 and ${r("near5")} under SSP5-8.5, by 2027–2047.`,
-        legend: p.series, source: L.SRC.proj, plots: [p]
+        sub: `${M.avg ? "Average of the grid points" : "Median grid point"}, average of the years. n is the number of 0.25° grid cells in each place. Range of the change across the 15 models in ${nm()} (average grid point, 10th to 90th percentile): ${r("near")} under SSP2-4.5 and ${r("near5")} under SSP5-8.5, by 2027–2047.`,
+        legend: p.series, source: L.SRC.proj, note: L.CURE_NOTE, plots: [p]
       });
     });
+    if (k === "rain" || k === "r3") slot(s, () => { // the scenarios cross over in the near term: say why before readers ask
+      const up = q.spread, r = p => `${signed(M.kind, up[p].q1[place]).replace(/ .*/, "")} to ${signed(M.kind, up[p].q3[place])}`;
+      return say(`Why SSP2-4.5 can show more than SSP5-8.5: the two emission pathways barely separate before mid-century. The small near-term differences between them sit well inside the spread of the 15 models. In ${nm()}, the middle half of the models put the change by 2027–2047 at ${r("near")} under SSP2-4.5 and ${r("near5")} under SSP5-8.5. The differences reflect natural decade-to-decade variability and differences in aerosols, not lower risk under SSP5-8.5.`);
+    });
   });
+  // very hot days and extreme 3-day rain: why they are averages, and where they are highest
+  function rare(k) {
+    const M = PROJ[k], q = D.proj[k].p, top = D.places.map((_, i) => i).slice(4).sort((a, b) => q.near5[b] - q.near5[a]).slice(0, 4), m = D.proj[k].m;
+    const d = top.flatMap(i => [q.near[i], q.near5[i]]), md = [Math.max(...m.near), Math.max(...m.near5)], r = x => K[M.kind].val(x).replace(/ .*/, "");
+    const span = a => `${r(Math.min(...a))} to ${r(Math.max(...a))} ${k === "vhot" ? "days" : "times"} a year`;
+    const names = top.map(i => D.places[i].n), list = names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+    return `Shown as the average over the whole place: in most years most grid points have ${k === "vhot" ? "no day above 45°C" : "no such event"}, so the median grid point would be zero.` + (place > 3 ? "" :
+      ` The highest districts, ${list}, reach about ${span(d)} by 2027–2047 across the two scenarios, and the highest mandals about ${span(md)}.`);
+  }
 
   // ---------- headline numbers
   function stats() {
     const box = (label, big, note) => { const e = h("div", "stat"); e.append(h("div", "l", label), h("div", "v", big), h("div", "d", note)); return e; };
     const P = k => { const t = D.proj[k].p, kd = PROJ[k].kind; return [v(kd, t.near[place]), `a year by 2027–2047 (SSP2-4.5), from ${v(kd, t.base[place])} in 1985–2014. SSP5-8.5: ${v(kd, t.near5[place])}.`]; };
     const o = D.obs.wbgt32.p;
-    $("stats").replaceChildren(box("Hot days, above 40°C", ...P("hot")), box("Warm nights, above 30°C", ...P("warm")), box("Monsoon rainfall", ...P("rain")),
+    // rainfall: lead with the change against the models' own 1985–2014 baseline, so the card is not read against observed CHIRPS rain
+    const R = D.proj.rain.p, b = R.base[place], chg = x => `${signed("mm", x - b)} (${x >= b ? "+" : "−"}${Math.abs(100 * (x - b) / b).toFixed(1)}%)`;
+    const rainBox = box("Monsoon rainfall, projected change", chg(R.near[place]),
+      `June to September total, 2027–2047 against 1985–2014 (SSP2-4.5). SSP5-8.5: ${chg(R.near5[place])}. Model levels: ${v("mm", b)} in 1985–2014 to ${v("mm", R.near[place])} (SSP2-4.5) and ${v("mm", R.near5[place])} (SSP5-8.5), 0.25° grid.`);
+    rainBox.append(h("div", "d note", "Projected change is measured against the 1985–2014 CMIP6 baseline (0.25°), not directly against observed CHIRPS v3 rainfall (0.05°)."));
+    $("stats").replaceChildren(box("Hot days, above 40°C", ...P("hot")), box("Warm nights, above 30°C", ...P("warm")), rainBox,
       box("Summer days with dangerous heat for outdoor work (WBGT above 32°C)", v("days", o.b[place]), `observed in 2001–2020 (median year), from ${v("days", o.a[place])} in 1981–2000.`));
   }
 

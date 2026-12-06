@@ -76,7 +76,7 @@
         type: "hbar", head: "Place", kind: m.kind, cats: ids.map(i => ({ name: P[i].n })),
         series: [["a", C.none], ["b", C.slots[0]]].map(([q, c]) => ({ name: OP[q], color: c, values: ids.map(i => D.obs[m.k].p[q][i]) }))
       };
-      return { source, title: `${m.name} by zone`, sub, legend: s.series, plots: [s] };
+      return { source, title: `${m.name} by zone`, sub, legend: s.series, note: m.g === "p" ? L.CURE_NOTE : "", plots: [s] };
     }
     return { source, title: `${m.name} by ${zone ? "zone" : "district"}` + (m.g === "v" ? "" : ", " + PER[m.g][w]), sub, plots: [{ type: "hbar", head: "Place", kind: m.kind, cats: ids.map(i => ({ name: P[i].n })), series: [{ name: PER[m.g][w] || m.name, color: C.slots[0], values: ids.map(i => val[i]) }] }] };
   }
