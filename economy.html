@@ -60,22 +60,19 @@
 <h3>What is compared</h3>
 <p>Two futures with the same simple trend growth: one where warming stops after 2027, and one that warms along the chosen scenario. The gap between them is the result. The model makes no claim about how fast the economy will actually grow.</p>
 <h3>No-climate path</h3>
-<p>Published GSVA up to 2024-25. 2025-26 and 2026-27 grow at each sector&rsquo;s 2014-15 to 2024-25 rate. From 2027-28 each sector grows at that rate with the drag of past warming removed.</p>
+<p>Published GSVA at constant 2011-12 prices up to 2024-25. 2025-26 and 2026-27 grow at each sector&rsquo;s 2014-15 to 2024-25 rate. From 2027-28, each sector grows at that rate with the drag of past warming removed. Past warming is 0.020&deg;C a year, the ERA5 trend for 1990-91 to 2024-25. ERA5 is used for observed temperature, and NEX-GDDP-CMIP6 is used only for future warming.</p>
 <h3>Warming</h3>
 <p>The warming rate is the slope of an ordinary least squares (OLS) line fitted to Telangana&rsquo;s annual mean temperature for 2027 to 2047. The temperature for each year is the median of 15 NEX-GDDP-CMIP6 models. The slope is 0.025&deg;C a year under SSP2-4.5 and 0.060&deg;C a year under SSP5-8.5. The temperature chart shows this fitted line next to the yearly values.</p>
-<p>Low and high use the 90% confidence interval of the slope: 0.014 to 0.036&deg;C a year under SSP2-4.5 and 0.050 to 0.069&deg;C under SSP5-8.5. This interval reflects year-to-year noise in the median and not the spread between models.</p>
-<h3>Current and constant prices</h3>
-<p>The page opens at current prices (nominal): published GSVA to 2024-25, and each sector&rsquo;s 2014-15 to 2024-25 growth on the current-price series, so projected rupees include inflation. The constant-price view runs the same model on MoSPI&rsquo;s constant 2011-12 price series: real GSVA and real growth rates, so rupee amounts are about 5 to 6 times smaller by 2046-47. The warming slopes and sector sensitivities are the same in both. The percentage gaps are close but not identical (for example 1.13% against 1.28% under SSP2-4.5 in 2046-47), because real and nominal growth differ by sector and so change each sector&rsquo;s weight in the total.</p>
+<p>Low and high use the 90% confidence interval of the slope: 0.014 to 0.036&deg;C a year under SSP2-4.5 and 0.050 to 0.069&deg;C a year under SSP5-8.5.</p>
 <h3>Reading the charts</h3>
-<p>In the GSVA gap and GSVA lost charts, each bar uses the central slope and the whiskers use the low and high slope. Bars start in 2027-28, the first year of warming in the model.</p>
+<p>In the GSVA gap and GSVA lost charts, each bar uses the central slope, and the whiskers use the low and high slopes. Bars start in 2027-28, the first year of warming in the model. Percentage gaps come from the constant-price projection. Rupee losses are shown for each year and cumulatively from 2027-28 to 2046-47, at constant 2011-12 prices and at current prices.</p>
 <h3>Sensitivity to heat</h3>
-<p>Output lost for each extra 1&deg;C at Telangana&rsquo;s temperature, from Jain, O&rsquo;Sullivan and Taraz (2020): primary 8.0%, secondary 1.8%, tertiary 1.7%. Every sector takes its group&rsquo;s value.</p>
+<p>Output lost for each extra 1&deg;C at Telangana&rsquo;s temperature (27.7&deg;C, ERA5, 2015-16 to 2024-25), from Jain, O&rsquo;Sullivan and Taraz (2020): primary 8.0%, secondary 1.8%, tertiary 1.7%. Each sub-sector takes its group&rsquo;s value, and sub-sectors differ through their own growth, share of GSVA and links to other sectors.</p>
 <h3>Links between sectors</h3>
 <p>A Ghosh input-output model passes each sector&rsquo;s loss on to the sectors that buy from it, using the Telangana block of the 2019 India multi-regional input-output (MRIO) table.</p>
 <h3>Limits</h3>
 <ul>
-<li>Rupee figures are in current prices by default, so they include inflation and look large by 2046-47. Switch to constant 2011-12 prices to see them in real terms.</li>
-<li>The secondary-sector coefficient is not statistically significant in the source paper.</li>
+<li>Constant 2011-12 prices are from the latest base series with a full state-level history. Current-price figures are nominal: they assume each sector&rsquo;s past price trend continues to 2046-47. The percentage gap does not depend on the price basis.</li>
 <li>The source paper finds that a hotter year lowers output in that year, with no permanent effect on growth. Applying the loss to each year of warming is a modelling assumption.</li>
 <li>The model has fixed shares and no substitution, so the spillover between sectors is an upper bound. Trade with other states is not modelled.</li>
 <li>The 2025-26 official figures are provisional and are not used as actuals.</li>
@@ -87,7 +84,7 @@
 <li>Thrasher, B. et al. (2022). NASA Global Daily Downscaled Projections, CMIP6. <i>Scientific Data</i>, 9, 262. <a href="https://doi.org/10.1038/s41597-022-01393-4">doi.org/10.1038/s41597-022-01393-4</a> (data source: NEX-GDDP-CMIP6: NASA Earth Exchange Global Daily Downscaled Climate Projections, Earth Engine Data Catalog, Google for Developers, <a href="https://developers.google.com/earth-engine/datasets/catalog/NASA_GDDP-CMIP6">developers.google.com/earth-engine/datasets/catalog/NASA_GDDP-CMIP6</a>)</li>
 <li>O&rsquo;Neill, B. et al. (2016). The Scenario Model Intercomparison Project (ScenarioMIP) for CMIP6. <i>Geoscientific Model Development</i>, 9, 3461-3482.</li>
 <li>Riahi, K. et al. (2017). The Shared Socioeconomic Pathways and their energy, land use, and greenhouse gas emissions implications. <i>Global Environmental Change</i>, 42, 153-168.</li>
-<li>Zheng et al. (2026). India multi-regional input-output tables, 2011-2019. <i>Scientific Data</i>, 13, 947. <a href="https://doi.org/10.1038/s41597-026-07227-x">doi.org/10.1038/s41597-026-07227-x</a></li>
+<li>Zheng et al. (2026). India Multi-Regional Input-output Dataset for 32 States from 2011 to 2019. <i>Scientific Data</i>, 13, 947. <a href="https://doi.org/10.1038/s41597-026-07227-x">doi.org/10.1038/s41597-026-07227-x</a></li>
 <li>MoSPI / NSO: state GSVA by industry, current and constant (2011-12) prices.</li>
 <li>Ghosh, A. (1958). Input-output approach in an allocation system. <i>Economica</i>, 25(97), 58-64.</li>
 <li>Miller, R. and Blair, P. (2009). <i>Input-Output Analysis</i>, 2nd ed., Cambridge University Press.</li>

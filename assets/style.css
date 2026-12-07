@@ -257,7 +257,7 @@ tr.strong > * { font-weight: 600; background: var(--page) }
 .terms.about dd i { font-style: italic }
 .team-h { font-size: 17px; margin: 32px 0 14px }
 .team-note { margin: 0 0 14px; color: var(--ink2); font-size: 14px }
-.team { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 22px 12px }
-.team li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; font-size: 14px; font-weight: 600; line-height: 1.3; text-wrap: balance }
-@media (max-width: 600px) { .team { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 8px } .team li { font-size: 13px } .team img { width: 84px; height: 84px } }
+.team { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 28px }
+.team li { width: 144px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; font-size: 14px; font-weight: 600; line-height: 1.3; text-wrap: balance }
+@media (max-width: 600px) { .team { gap: 20px 14px; max-width: none; justify-content: center } .team li { width: calc((100% - 28px) / 3) } .team li { font-size: 13px } .team img { width: 84px; height: 84px } }
 .team img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--tint); border: 1px solid var(--line) }
