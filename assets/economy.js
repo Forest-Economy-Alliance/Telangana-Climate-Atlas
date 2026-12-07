@@ -1,10 +1,11 @@
 /* Economy report page: the content of the two chart PDFs, plus a side by side view.
    Every number in a title is computed from the data file. */
 (function () {
-  const D = window.ECONOMY, { figure, h, C, K, IN, SOURCE } = CH;
+  const DATA = { current: window.ECONOMY, constant: window.ECONOMY_CONSTANT }, { figure, h, C, K, IN } = CH;
+  let D = DATA.current, PB = "current prices (nominal)", SOURCE = CH.SOURCE; // set by the Prices switch
   const G = ["Primary", "Secondary", "Tertiary"], N = { ssp245: "SSP2-4.5", ssp585: "SSP5-8.5" };
   const Y = D.years, s0 = Y.indexOf("2026-27"), x1 = Y.slice(s0), cut = a => a.slice(s0), x2 = Y.slice(s0 + 1), cut2 = a => a.slice(s0 + 1), last = a => a[a.length - 1];
-  const P = (v, d = 1) => Math.abs(v * 100).toFixed(d) + "%", lakh = (v, d = 2) => "₹" + IN(v / 1e5, d) + " lakh crore", deg = v => v.toFixed(3) + "°C";
+  const P = (v, d = 1) => Math.abs(v * 100).toFixed(d) + "%", lakh = (v, d = 2) => Math.abs(v) < 1e5 ? "₹" + IN(v) + " crore" : "₹" + IN(v / 1e5, d) + " lakh crore", deg = v => v.toFixed(3) + "°C";
   const $ = i => document.getElementById(i), body = $("body"), stats = $("stats"), toc = $("toc"), NONE = { name: "No climate effect", color: C.none };
 
   function stat(label, items, note) {
@@ -44,7 +45,7 @@
 
     F.push(["level", "GSVA level", {
       title: both ? "All three paths grow strongly; the climate effect is a thin wedge between them" : `Both paths grow strongly; the ${nm} climate effect is a thin wedge between them`,
-      sub: "Total GSVA at current prices (nominal). Same trend growth in every path, so the levels are illustrative and not a forecast.",
+      sub: `Total GSVA at ${PB}. Same trend growth in every path, so the levels are illustrative and not a forecast.`,
       legend: [NONE, ...leg],
       plots: [{
         type: "line", kind: "cr", x: Y, height: 400, mark: { i: s0, label: "Shock starts 2027-28" },
@@ -54,7 +55,7 @@
 
     F.push(["lost", "GSVA lost each year", {
       title: both ? `By 2046-47 the yearly loss under SSP5-8.5 is ${(last(B.total.lost) / last(A.total.lost)).toFixed(1)} times the loss under SSP2-4.5` : `GSVA lost each year reaches ${lakh(last(T.lost))} by 2046-47 under ${nm}`,
-      sub: "GSVA lost = no-climate GSVA minus climate GSVA, at current prices (nominal). " + (both ? "Bars: central slopes; whiskers: low and high slope." : `Bars: central slope; whiskers: low and high slope. Cumulative central loss 2027-28 to 2046-47: ${lakh(last(T.cum), 1)}.`),
+      sub: `GSVA lost = no-climate GSVA minus climate GSVA, at ${PB}. ` + (both ? "Bars: central slopes; whiskers: low and high slope." : `Bars: central slope; whiskers: low and high slope. Cumulative central loss 2027-28 to 2046-47: ${lakh(last(T.cum), 1)}.`),
       legend: leg,
       plots: [{
         type: "col", kind: "cr", x: x2, height: 400,
@@ -81,7 +82,7 @@
 
     F.push(["sector-lost", "Loss by sector", {
       title: both ? `Four sectors account for ${P(top4("ssp585"), 0)} of the money lost in both scenarios` : `Under ${nm}, four sectors account for ${P(top4(k), 0)} of the ${lakh(last(T.lost))} lost in 2046-47`,
-      sub: "GSVA lost by sector in 2046-47 at current prices (nominal), central slope; share of the scenario total in brackets.",
+      sub: `GSVA lost by sector in 2046-47 at ${PB}, central slope; share of the scenario total in brackets.`,
       legend: both ? leg : gleg,
       plots: [{
         type: "hbar", kind: "cr", crore: true, cats: cats(ol), label: (q, i) => `₹${IN(q.values[i])} cr (${(q.share[i] * 100).toFixed(1)}%)`,
@@ -104,7 +105,7 @@
   function sectorSection(S) {
     const ss = h("section", "sec"), leg = S.map(x => ({ name: N[x], color: C[x] }));
     ss.id = "sectors";
-    ss.append(h("h2", null, "All 20 sectors"), h("p", "sub", "For each sector: GSVA with and without the climate effect, the gap between them, and GSVA lost each year. 2024-25 is actual, later years are projected. Each panel has its own scale, so compare the labelled numbers, not the heights."));
+    ss.append(h("h2", null, "All 20 sectors"), h("p", "sub", `For each sector: GSVA with and without the climate effect, the gap between them, and GSVA lost each year. 2024-25 is actual, later years are projected. Rupees are at ${PB}. Each panel has its own scale, so compare the labelled numbers, not the heights.`));
     G.forEach(g => {
       ss.append(h("h3", "grp", g + " sector"));
       D.sectors.forEach((s, i) => {
@@ -130,8 +131,8 @@
     const here = [...document.querySelectorAll(".sec")].filter(s => s.getBoundingClientRect().top < 220).pop(), spot = here && { id: here.id, top: here.getBoundingClientRect().top };
     stats.replaceChildren(
       stat("GSVA gap in 2046-47", each(q => K.pct.val(last(q.total.gap))), one ? `Range ${K.pct.val(last(T.gapLow))} to ${K.pct.val(last(T.gapHigh))}` : "Versus no further warming"),
-      stat("GSVA lost in the year 2046-47", each(q => lakh(last(q.total.lost))), "Current prices, not a forecast"),
-      stat("GSVA lost in total, 2027-28 to 2046-47", each(q => lakh(last(q.total.cum), 1)), "Current prices, sum of 20 years"),
+      stat("GSVA lost in the year 2046-47", each(q => lakh(last(q.total.lost))), (D.basis === "constant" ? "Constant 2011-12 prices" : "Current prices") + ", not a forecast"),
+      stat("GSVA lost in total, 2027-28 to 2046-47", each(q => lakh(last(q.total.cum), 1)), (D.basis === "constant" ? "Constant 2011-12 prices" : "Current prices") + ", sum of 20 years"),
       stat("Primary sector gap in 2046-47", each(q => K.pct.val(last(q.groups.Primary.gap))), one ? `Secondary ${K.pct.val(last(d.groups.Secondary.gap))}, tertiary ${K.pct.val(last(d.groups.Tertiary.gap))}` : "The hardest hit group"));
     body.style.minHeight = body.offsetHeight + "px";
     body.replaceChildren();
@@ -158,15 +159,22 @@
   addEventListener("scroll", spy, { passive: true });
 
   const W = { ssp245: "Middle of the road", ssp585: "Worst case", both: "Both scenarios against no further warming" };
-  const btns = [...document.querySelectorAll(".seg button")];
-  function pick(m, push) {
+  const btns = [...document.querySelectorAll("#scn button")], pbtns = [...document.querySelectorAll("#prc button")];
+  const st = { m: "ssp245", p: "current" };
+  function pick(m, p, push) {
+    st.m = m; st.p = p;
+    D = DATA[p];
+    PB = p === "constant" ? "constant 2011-12 prices (real)" : "current prices (nominal)";
+    SOURCE = CH.SOURCE.replace("GSVA at current prices (nominal).", `GSVA at ${PB}.`);
     btns.forEach(b => b.setAttribute("aria-pressed", b.value === m));
+    pbtns.forEach(b => b.setAttribute("aria-pressed", b.value === p));
     $("what").textContent = W[m];
     render(m);
-    if (push) history.replaceState(null, "", "?scenario=" + m + location.hash);
+    if (push) history.replaceState(null, "", "?scenario=" + m + (p === "constant" ? "&prices=constant" : "") + location.hash);
   }
-  btns.forEach(b => b.onclick = () => pick(b.value, true));
-  const q = new URLSearchParams(location.search).get("scenario");
-  pick(W[q] ? q : "ssp245");
+  btns.forEach(b => b.onclick = () => pick(b.value, st.p, true));
+  pbtns.forEach(b => b.onclick = () => pick(st.m, b.value, true));
+  const q = new URLSearchParams(location.search);
+  pick(W[q.get("scenario")] ? q.get("scenario") : "ssp245", q.get("prices") === "constant" && DATA.constant ? "constant" : "current");
   if (location.hash) setTimeout(() => { const t = $(location.hash.slice(1)); if (t) t.scrollIntoView({ behavior: "instant" }); }, 150);
 })();

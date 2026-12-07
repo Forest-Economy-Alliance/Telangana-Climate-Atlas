@@ -1,15 +1,17 @@
 /* Home page, Economy topic: choose Y and X, get the chart. explore-climate.js switches between topics. */
 (function () {
-  const D = window.ECONOMY, { figure, h, C, SOURCE } = CH, $ = i => document.getElementById(i);
+  const DATA = { current: window.ECONOMY, constant: window.ECONOMY_CONSTANT }, { figure, h, C } = CH, $ = i => document.getElementById(i);
+  let D = DATA.current; // set by the Prices choice; years and sectors are the same in both
+  const PB = () => st.p === "constant" ? "constant 2011-12 prices (real)" : "current prices (nominal)";
   const G = ["Primary", "Secondary", "Tertiary"], N = { ssp245: "SSP2-4.5", ssp585: "SSP5-8.5" }, NONE = { name: "No climate effect", color: C.none };
   const Y = D.years, off = Y.length - D.sectorYears.length, first = Y.indexOf("2027-28");
 
   const MEAS = {
     gap: { name: "GSVA gap (%)", kind: "pct", t: "GSVA gap versus no further warming", def: "How much lower GSVA is than it would be with no further warming after 2027." },
-    lost: { name: "GSVA lost in the year (₹)", kind: "cr", t: "GSVA lost each year", def: "No-climate GSVA minus climate GSVA in that year, at current prices (nominal)." },
-    cum: { name: "GSVA lost since 2027-28 (₹)", kind: "cr", t: "GSVA lost since 2027-28", def: "Running total of yearly GSVA lost, at current prices (nominal)." },
+    lost: { name: "GSVA lost in the year (₹)", kind: "cr", t: "GSVA lost each year", def: "No-climate GSVA minus climate GSVA in that year, at {PB}." },
+    cum: { name: "GSVA lost since 2027-28 (₹)", kind: "cr", t: "GSVA lost since 2027-28", def: "Running total of yearly GSVA lost, at {PB}." },
     share: { name: "Share of the state’s loss (%)", kind: "pct", t: "Share of the state’s GSVA loss", def: "Part of all GSVA lost in the year that falls on each sector or group." },
-    gsva: { name: "GSVA level (₹)", kind: "cr", t: "GSVA with and without the climate effect", def: "At current prices (nominal). Levels are illustrative and not a growth forecast." },
+    gsva: { name: "GSVA level (₹)", kind: "cr", t: "GSVA with and without the climate effect", def: "At {PB}. Levels are illustrative and not a growth forecast." },
     tproj: { name: "Temperature, projected (°C)", kind: "temp", t: "Projected annual mean temperature", def: "Telangana, median of 15 NEX-GDDP-CMIP6 models, 2027 to 2047.", year: 1 },
     tobs: { name: "Temperature, observed (°C)", kind: "temp", t: "Observed annual mean temperature", def: "Telangana, ERA5 reanalysis, 1990 to 2024. This is a different dataset from the projections, so the two should not be joined.", year: 1 }
   };
@@ -22,7 +24,7 @@
     ["Are bigger sectors hit harder?", { y: "gap", x: "size" }],
     ["How fast does it warm?", { y: "tproj", x: "year" }]
   ];
-  const st = { y: "gap", x: "year", e: "T", s: ["ssp245", "ssp585"], yr: "2046-47", sec: [0, 1, 8] };
+  const st = { y: "gap", x: "year", e: "T", s: ["ssp245", "ssp585"], yr: "2046-47", sec: [0, 1, 8], p: "current" };
   const slot = {}; // a sector keeps its colour for as long as it stays selected
   function claim(i) {
     if (slot[i] != null) return;
@@ -50,7 +52,7 @@
   const nameOf = e => e === "T" ? "State total" : typeof e === "string" ? e : D.sectors[e].name;
 
   function build() {
-    const M = MEAS[st.y], S = ["ssp245", "ssp585"].filter(s => st.s.includes(s)), leg = S.map(s => ({ name: N[s], color: C[s] }));
+    const M = { ...MEAS[st.y], def: MEAS[st.y].def.replace("{PB}", PB()) }, S = ["ssp245", "ssp585"].filter(s => st.s.includes(s)), leg = S.map(s => ({ name: N[s], color: C[s] }));
     const scen = S.map(s => N[s]).join(" and "), tag = S.length === 1 ? ", " + scen : "";
     if (st.y === "tobs") return {
       title: M.t + ", 1990 to 2024", sub: M.def, source: "Source: ERA5 (Hersbach et al. 2020; Copernicus Climate Change Service).",
@@ -103,7 +105,7 @@
       legend: G.map(g => ({ name: g, color: C[g] })),
       plots: S.map(s => ({
         type: "scatter", kind: M.kind, cap: N[s], domain: [Math.min(0, ...v), Math.max(0, ...v)], xKind: size ? "cr" : "pct", logX: size, yTitle: M.t,
-        xTitle: size ? "GSVA in 2024-25, ₹ crore (log scale)" : "Growth a year, 2014-15 to 2024-25 (nominal)", xTip: size ? "GSVA in 2024-25" : "past growth a year",
+        xTitle: size ? "GSVA in 2024-25, ₹ crore (log scale)" : `Growth a year, 2014-15 to 2024-25 (${st.p === "constant" ? "real" : "nominal"})`, xTip: size ? "GSVA in 2024-25" : "past growth a year",
         points: D.sectors.map((q, i) => ({ name: q.name, color: C[q.group], x: size ? q.actual : q.cagr, y: val(st.y, s, i, yi) }))
       }))
     };
@@ -119,6 +121,8 @@
     if (!st.sec.length) st.sec = [0];
     if (Y.indexOf(st.yr) < first) st.yr = "2027-28";
     st.sec.forEach(claim);
+    if (!DATA[st.p]) st.p = "current";
+    D = DATA[st.p];
 
     $("y").value = st.y;
     [...$("x").options].forEach(o => o.disabled = !!M.year && o.value !== "year");
@@ -132,11 +136,13 @@
     $("yr").setAttribute("aria-valuetext", st.yr);
     $("yrv").textContent = st.yr;
     $("f-s").hidden = st.y === "tobs";
+    $("f-p").hidden = !!M.year; // temperature does not depend on prices
+    $("pb").value = st.p;
     document.querySelectorAll("#s input").forEach(c => c.checked = st.s.includes(c.value));
     $("f-sec").hidden = !(ent && st.e === "S");
     document.querySelectorAll("#sec input").forEach(c => { c.checked = st.sec.includes(+c.value); c.disabled = !c.checked && st.sec.length >= 5; });
-    $("chart").replaceChildren(figure({ source: SOURCE, h: "h2", ...build() }));
-    history.replaceState(null, "", "#" + new URLSearchParams({ t: "economy", y: st.y, x: st.x, e: st.e, s: st.s.join("."), yr: st.yr, sec: st.sec.join(".") }));
+    $("chart").replaceChildren(figure({ source: CH.SOURCE.replace("GSVA at current prices (nominal).", `GSVA at ${PB()}.`), h: "h2", ...build() }));
+    history.replaceState(null, "", "#" + new URLSearchParams({ t: "economy", y: st.y, x: st.x, e: st.e, s: st.s.join("."), yr: st.yr, sec: st.sec.join("."), ...(st.p === "constant" ? { p: "constant" } : {}) }));
   }
   function read() { // the address keeps the current choice, so a chart can be shared as a link
     const q = new URLSearchParams(location.hash.slice(1));
@@ -145,6 +151,7 @@
     if (["T", "G", "S"].includes(q.get("e"))) st.e = q.get("e");
     if (q.get("s")) st.s = q.get("s").split(".").filter(s => Object.hasOwn(N, s));
     if (Y.includes(q.get("yr"))) st.yr = q.get("yr");
+    st.p = q.get("p") === "constant" ? "constant" : "current";
     if (q.get("sec")) st.sec = [...new Set(q.get("sec").split(".").map(Number))].filter(i => D.sectors[i]).slice(0, 5);
   }
   $("y").append(...Object.entries(MEAS).map(([k, m]) => opt(k, m.name)));
@@ -162,6 +169,7 @@
   });
   $("yr").min = first;
   $("yr").max = Y.length - 1;
+  $("pb").onchange = e => { st.p = e.target.value; sync(); };
   ["y", "x", "e"].forEach(k => $(k).onchange = e => { st[k] = e.target.value; sync(); });
   $("yr").oninput = e => { st.yr = Y[e.target.value]; sync(); };
   document.querySelectorAll("#s input").forEach(c => c.onchange = () => {

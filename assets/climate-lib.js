@@ -16,7 +16,7 @@
     rain: { name: "Monsoon rainfall", kind: "mm", ...rain, def: "Total rain from June to September." },
     rainy: { name: "Rainy days", kind: "days", ...rain, def: "Days with at least 2.5 mm of rain, June to September." },
     dry: { name: "Longest dry spell", kind: "spell", ...dry, def: "Longest run of days with less than 2.5 mm of rain, June to September." },
-    r3: { name: "Extreme 3-day rain", kind: "ev", ...rain, avg: 1, def: "Times a year that rain over three days in a row passes 100 mm, June to September." },
+    r3: { name: "Extreme 3-day rain", kind: "ev", ...rain, avg: 1, def: "Number of distinct 3-day spells a year, June to September, in which total rainfall is more than 100 mm." },
     dr: { name: "Drought years", kind: "yrs", sk: "per", ...dry, def: "Years with a September drought index (4-month SPEI) of −1 or lower.", sdef: "Share of the area in drought each year (September 4-month SPEI of −1 or lower)." },
     drs: { name: "Severe drought years", kind: "yrs", sk: "per", ...dry, def: "Years with a September drought index (4-month SPEI) of −1.5 or lower.", sdef: "Share of the area in severe or extreme drought each year (September 4-month SPEI of −1.5 or lower)." }
   };
@@ -33,7 +33,7 @@
     warm: { name: "Warm nights", kind: "days", ...heat, def: "Days with a minimum temperature above 30°C, March to May." },
     rain: { name: "Monsoon rainfall", kind: "mm", ...rain, def: "Total rain from June to September." },
     rainy: { name: "Rainy days", kind: "days", ...rain, def: "Days with at least 2.5 mm of rain, June to September." },
-    r3: { name: "Extreme 3-day rain", kind: "ev", ...rain, avg: 1, def: "Times a year that rain over three days in a row passes 100 mm, June to September." }
+    r3: { name: "Extreme 3-day rain", kind: "ev", ...rain, avg: 1, def: "Number of distinct 3-day spells a year, June to September, in which total rainfall is more than 100 mm." }
   };
   const PP = {
     base: { name: "1985–2014", color: C.none }, near: { name: "2027–2047, SSP2-4.5", color: "#7b9bff" },

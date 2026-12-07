@@ -46,7 +46,8 @@
 <h1>Climate impacts on the economy</h1>
 <p class="lede">How much smaller Telangana&rsquo;s economy (gross state value added, GSVA) would be by 2046-47 if warming continues, compared with no further warming after 2027. Covers 20 sectors and two warming scenarios.</p>
 <div class="bar">
-  <div class="seg" role="group" aria-label="Scenario"><button type="button" value="ssp245">SSP2-4.5</button><button type="button" value="ssp585">SSP5-8.5</button><button type="button" value="both">Compare both</button></div>
+  <div class="seg" id="scn" role="group" aria-label="Scenario"><button type="button" value="ssp245">SSP2-4.5</button><button type="button" value="ssp585">SSP5-8.5</button><button type="button" value="both">Compare both</button></div>
+  <div class="seg" id="prc" role="group" aria-label="Prices"><button type="button" value="current" title="Nominal rupees, including inflation">Current prices</button><button type="button" value="constant" title="Real rupees at 2011-12 prices, without inflation">Constant 2011-12 prices</button></div>
   <span class="what" id="what" aria-live="polite"></span>
 </div>
 <div class="report">
@@ -63,6 +64,8 @@
 <h3>Warming</h3>
 <p>The warming rate is the slope of an ordinary least squares (OLS) line fitted to Telangana&rsquo;s annual mean temperature for 2027 to 2047. The temperature for each year is the median of 15 NEX-GDDP-CMIP6 models. The slope is 0.025&deg;C a year under SSP2-4.5 and 0.060&deg;C a year under SSP5-8.5. The temperature chart shows this fitted line next to the yearly values.</p>
 <p>Low and high use the 90% confidence interval of the slope: 0.014 to 0.036&deg;C a year under SSP2-4.5 and 0.050 to 0.069&deg;C under SSP5-8.5. This interval reflects year-to-year noise in the median and not the spread between models.</p>
+<h3>Current and constant prices</h3>
+<p>The page opens at current prices (nominal): published GSVA to 2024-25, and each sector&rsquo;s 2014-15 to 2024-25 growth on the current-price series, so projected rupees include inflation. The constant-price view runs the same model on MoSPI&rsquo;s constant 2011-12 price series: real GSVA and real growth rates, so rupee amounts are about 5 to 6 times smaller by 2046-47. The warming slopes and sector sensitivities are the same in both. The percentage gaps are close but not identical (for example 1.13% against 1.28% under SSP2-4.5 in 2046-47), because real and nominal growth differ by sector and so change each sector&rsquo;s weight in the total.</p>
 <h3>Reading the charts</h3>
 <p>In the GSVA gap and GSVA lost charts, each bar uses the central slope and the whiskers use the low and high slope. Bars start in 2027-28, the first year of warming in the model.</p>
 <h3>Sensitivity to heat</h3>
@@ -71,7 +74,7 @@
 <p>A Ghosh input-output model passes each sector&rsquo;s loss on to the sectors that buy from it, using the Telangana block of the 2019 India multi-regional input-output (MRIO) table.</p>
 <h3>Limits</h3>
 <ul>
-<li>Rupee figures are in current prices, so they include inflation and look large by 2046-47. The percentage gap does not depend on the price basis.</li>
+<li>Rupee figures are in current prices by default, so they include inflation and look large by 2046-47. Switch to constant 2011-12 prices to see them in real terms.</li>
 <li>The secondary-sector coefficient is not statistically significant in the source paper.</li>
 <li>The source paper finds that a hotter year lowers output in that year, with no permanent effect on growth. Applying the loss to each year of warming is a modelling assumption.</li>
 <li>The model has fixed shares and no substitution, so the spillover between sectors is an upper bound. Trade with other states is not modelled.</li>
@@ -81,8 +84,7 @@
 <section class="sec" id="sources"><h2>Sources</h2><div class="prose"><ul>
 <li>Jain, A., O&rsquo;Sullivan, R. and Taraz, V. (2020). Temperature and economic activity: evidence from India. <i>Journal of Environmental Economics and Policy</i>, 9(4), 430-446. <a href="https://doi.org/10.1080/21606544.2020.1727776">doi.org/10.1080/21606544.2020.1727776</a></li>
 <li>Hersbach, H. et al. (2020). The ERA5 global reanalysis. <i>Quarterly Journal of the Royal Meteorological Society</i>, 146, 1999-2049.</li>
-<li>Projection data: NEX-GDDP-CMIP6, NASA Earth Exchange Global Daily Downscaled Climate Projections, NASA Center for Climate Simulation. <a href="https://www.nccs.nasa.gov/data-collections/nex-gddp-cmip6/">nccs.nasa.gov/data-collections/nex-gddp-cmip6</a></li>
-<li>Thrasher, B. et al. (2022). NASA Global Daily Downscaled Projections, CMIP6. <i>Scientific Data</i>, 9, 262. <a href="https://doi.org/10.1038/s41597-022-01393-4">doi.org/10.1038/s41597-022-01393-4</a></li>
+<li>Thrasher, B. et al. (2022). NASA Global Daily Downscaled Projections, CMIP6. <i>Scientific Data</i>, 9, 262. <a href="https://doi.org/10.1038/s41597-022-01393-4">doi.org/10.1038/s41597-022-01393-4</a> (data source: NEX-GDDP-CMIP6: NASA Earth Exchange Global Daily Downscaled Climate Projections, Earth Engine Data Catalog, Google for Developers, <a href="https://developers.google.com/earth-engine/datasets/catalog/NASA_GDDP-CMIP6">developers.google.com/earth-engine/datasets/catalog/NASA_GDDP-CMIP6</a>)</li>
 <li>O&rsquo;Neill, B. et al. (2016). The Scenario Model Intercomparison Project (ScenarioMIP) for CMIP6. <i>Geoscientific Model Development</i>, 9, 3461-3482.</li>
 <li>Riahi, K. et al. (2017). The Shared Socioeconomic Pathways and their energy, land use, and greenhouse gas emissions implications. <i>Global Environmental Change</i>, 42, 153-168.</li>
 <li>Zheng et al. (2026). India multi-regional input-output tables, 2011-2019. <i>Scientific Data</i>, 13, 947. <a href="https://doi.org/10.1038/s41597-026-07227-x">doi.org/10.1038/s41597-026-07227-x</a></li>
@@ -93,6 +95,7 @@
 </div></div>
 </main>
 <script src="data/economy.js"></script>
+<script src="data/economy-constant.js"></script>
 <script src="assets/charts.js"></script>
 <script src="assets/economy.js"></script>
 <script src="assets/analytics-config.js"></script>
