@@ -168,7 +168,7 @@
     SOURCE = CH.SOURCE.replace("GSVA at current prices (nominal).", `GSVA at ${PB}.`);
     btns.forEach(b => b.setAttribute("aria-pressed", b.value === m));
     pbtns.forEach(b => b.setAttribute("aria-pressed", b.value === p));
-    $("what").textContent = W[m];
+    $("what").replaceChildren(CH.ssp(m, W[m]));
     render(m);
     if (push) history.replaceState(null, "", "?scenario=" + m + (p === "constant" ? "&prices=constant" : "") + location.hash);
   }

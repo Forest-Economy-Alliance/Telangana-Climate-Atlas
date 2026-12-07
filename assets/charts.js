@@ -614,7 +614,34 @@
       }
     };
   }
+  // scenario explanations, shown on hover or keyboard focus wherever a scenario is named
+  const SSP_HINT = {
+    ssp245: "SSP2-4.5, middle of the road: the world carries on much as it does today. Emissions peak around mid-century and then fall slowly, warming the planet by about 2.7°C by 2081–2100 (IPCC AR6, best estimate).",
+    ssp585: "SSP5-8.5, worst case: fast growth powered by fossil fuels. Emissions keep rising through the century, warming the planet by about 4.4°C by 2081–2100 (IPCC AR6, best estimate).",
+    both: "Shows SSP2-4.5 and SSP5-8.5 side by side, each compared with a Telangana that warms no further."
+  };
+  function ssp(key, text) {   // inline scenario name with a hint
+    const e = h("span", "hint", text); e.dataset.ssp = key; e.tabIndex = 0; return e;
+  }
+  const hintBox = h("div", "hintbox"); hintBox.setAttribute("role", "tooltip"); hintBox.id = "hintbox";
+  document.body.append(hintBox);
+  const hintOf = e => e.dataset.hint || SSP_HINT[e.dataset.ssp];
+  function showHint(e) {
+    hintBox.textContent = hintOf(e); hintBox.style.display = "block";
+    const r = e.getBoundingClientRect(), b = hintBox.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    const left = Math.max(8, Math.min(r.left, vw - b.width - 8)), below = r.bottom + 8 + b.height < innerHeight;
+    hintBox.style.left = left + "px"; hintBox.style.top = (below ? r.bottom + 8 : r.top - b.height - 8) + "px";
+    e.setAttribute("aria-describedby", "hintbox");
+  }
+  const hideHint = () => { hintBox.style.display = "none"; };
+  const target = ev => ev.target.closest && ev.target.closest("[data-hint],[data-ssp]");
+  document.addEventListener("mouseover", ev => { const t = target(ev); if (t && hintOf(t)) showHint(t); else hideHint(); });
+  document.addEventListener("focusin", ev => { const t = target(ev); if (t && hintOf(t)) showHint(t); else hideHint(); });
+  document.addEventListener("focusout", hideHint);
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape") hideHint(); });
+  addEventListener("scroll", hideHint, { passive: true });
   window.CH = {
+    SSP_HINT, ssp,
     figure, card, h, C, K, IN, scale, signed, redrawMaps, ols, tempPlot,
     SOURCE: "Source: Telangana 20-sector Ghosh model (2019 MRIO); Jain, O’Sullivan and Taraz (2020) sensitivities; NEX-GDDP-CMIP6 15-model median; MoSPI/NSO GSVA to 2024-25. Not a growth forecast: the gap between the paths is the result. GSVA at current prices (nominal)."
   };

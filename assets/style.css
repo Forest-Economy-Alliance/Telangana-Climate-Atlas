@@ -98,6 +98,9 @@ th:first-child { text-align: left }
 thead th { position: sticky; top: 0; background: #e9edf1; font-weight: 600 }
 tbody th { font-weight: 400 }
 .tip { position: fixed; display: none; z-index: 50; pointer-events: none; background: #fff; border: 1px solid #c9d2d2; border-radius: 0; box-shadow: 0 6px 20px #16262b26; padding: 9px 12px; font-size: 13.5px; max-width: 320px }
+.hint { text-decoration: underline dotted; text-decoration-color: var(--ink2); text-underline-offset: 3px; cursor: help }
+[data-ssp] { cursor: help }
+.hintbox { position: fixed; display: none; z-index: 60; pointer-events: none; background: #fff; color: var(--ink); border: 1px solid #c9d2d2; box-shadow: 0 6px 20px #16262b26; padding: 9px 12px; font-size: 13.5px; line-height: 1.45; max-width: min(320px, calc(100vw - 16px)); text-align: left; font-weight: 400 }
 .tip-t { color: var(--ink2); margin-bottom: 3px }
 .tip-r { display: flex; align-items: center; gap: 8px }
 .tip-r i { width: 12px; height: 3px; border-radius: 2px; flex: none }

@@ -39,7 +39,7 @@
     <a href="climate.html">Climate</a>
     <a href="vulnerability.html">Vulnerability</a>
     <a href="economy.html">Economy</a>
-    <a href="explore.html">Explore</a>
+    <a href="explore.html" aria-current="page">Explore</a>
   </nav>
 </div></header>
 <main id="main">
@@ -62,8 +62,8 @@
     <div class="f" id="f-p"><label for="pb">Prices</label><select id="pb"><option value="current">Current prices (nominal)</option><option value="constant">Constant 2011-12 prices (real)</option></select></div>
     <div class="f" id="f-yr" hidden><label for="yr">Year: <span id="yrv"></span></label><input type="range" id="yr" step="1"></div>
     <div class="f full" id="f-s" role="group" aria-labelledby="sl"><span class="lab" id="sl">Scenario</span><div class="checks" id="s">
-      <label><input type="checkbox" value="ssp245">SSP2-4.5, middle of the road</label>
-      <label><input type="checkbox" value="ssp585">SSP5-8.5, worst case</label>
+      <label data-ssp="ssp245"><input type="checkbox" value="ssp245">SSP2-4.5, middle of the road</label>
+      <label data-ssp="ssp585"><input type="checkbox" value="ssp585">SSP5-8.5, worst case</label>
     </div></div>
     <div class="f full" id="f-sec" role="group" aria-labelledby="secl" hidden><span class="lab" id="secl">Sectors (up to 5)</span><div class="checks sectors" id="sec"></div></div>
   </div>

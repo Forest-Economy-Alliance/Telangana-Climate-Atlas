@@ -71,7 +71,7 @@
   slot(fs, () => figure(L.floodFigure([place])));
 
   // ---------- projected
-  body.append(h("h2", "part", "What is projected"), say("Change from 1985–2014 under two warming scenarios. SSP2-4.5 is the middle of the road and SSP5-8.5 the worst case. Both run to 2047."));
+  body.append(h("h2", "part", "What is projected"), (p => (p.append("Change from 1985–2014 under two warming scenarios. ", CH.ssp("ssp245", "SSP2-4.5"), " is the middle of the road and ", CH.ssp("ssp585", "SSP5-8.5"), " the worst case. Both run to 2047."), p))(say("")));
   PSEC.forEach(S => {
     const k = S.k, M = PROJ[k], q = D.proj[k], s = section(S.id, M.name);
     slot(s, () => {
