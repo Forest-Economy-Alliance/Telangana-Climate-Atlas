@@ -1,11 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Telangana Climate Atlas</title>
-<meta name="description" content="An interactive atlas of climate hazards, social vulnerability and economic losses across Telangana's 620 mandals, with projections to 2047.">
-<link rel="icon" href="data:,">
+<!-- seo: written by tools/build_seo.py -->
+<title>Telangana Climate Atlas: climate risk in Telangana to 2047</title>
+<meta name="description" content="Interactive atlas of heat, rain, drought and floods in Telangana since 1981 and projected to 2047, with vulnerability and economic losses for all 620 mandals.">
+<link rel="canonical" href="https://telanganaclimateatlas.in/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Bharti Institute of Public Policy, Indian School of Business">
+<meta name="keywords" content="Telangana climate change, Telangana Climate Atlas, Telangana heatwave, Telangana rainfall, Telangana drought, Telangana floods, Hyderabad heat, climate vulnerability Telangana, Telangana GSVA climate, mandal climate data, Telangana Climate Change Conclave 2026, CMIP6 projections Telangana, SSP2-4.5, SSP5-8.5, Bharti Institute of Public Policy, ISB">
+<meta name="theme-color" content="#192890">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Telangana Climate Atlas">
+<meta property="og:title" content="Telangana Climate Atlas: climate risk in Telangana to 2047">
+<meta property="og:description" content="Interactive atlas of heat, rain, drought and floods in Telangana since 1981 and projected to 2047, with vulnerability and economic losses for all 620 mandals.">
+<meta property="og:url" content="https://telanganaclimateatlas.in/">
+<meta property="og:image" content="https://telanganaclimateatlas.in/assets/og-card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Telangana Climate Atlas: climate risk across Telangana's 620 mandals, observed since 1981 and projected to 2047">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Telangana Climate Atlas: climate risk in Telangana to 2047">
+<meta name="twitter:description" content="Interactive atlas of heat, rain, drought and floods in Telangana since 1981 and projected to 2047, with vulnerability and economic losses for all 620 mandals.">
+<meta name="twitter:image" content="https://telanganaclimateatlas.in/assets/og-card.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://telanganaclimateatlas.in/#site","url":"https://telanganaclimateatlas.in/","name":"Telangana Climate Atlas","inLanguage":"en-IN","publisher":{"@id":"https://telanganaclimateatlas.in/#org"}},{"@type":"ResearchOrganization","@id":"https://telanganaclimateatlas.in/#org","name":"Bharti Institute of Public Policy","url":"https://www.isb.edu/faculty-and-research/bharti-institute-of-public-policy","parentOrganization":{"@type":"CollegeOrUniversity","name":"Indian School of Business","url":"https://www.isb.edu"}},{"@type":"Dataset","@id":"https://telanganaclimateatlas.in/#dataset","name":"Telangana Climate Atlas","url":"https://telanganaclimateatlas.in/","version":"1.0","dateModified":"2026-12-07","datePublished":"2026-12","description":"Mandal-level data for Telangana, India: observed heat stress (WBGT, UTCI), rainfall, drought and floods from 1981; projected hot days, warm nights and monsoon rain for 2027-2047 from 15 NEX-GDDP-CMIP6 models under SSP2-4.5 and SSP5-8.5; social vulnerability indicators for 620 mandals; and the projected loss of gross state value added (GSVA) to 2046-47.","keywords":["Telangana climate change","Telangana Climate Atlas","Telangana heatwave","Telangana rainfall","Telangana drought","Telangana floods","Hyderabad heat","climate vulnerability Telangana","Telangana GSVA climate","mandal climate data","Telangana Climate Change Conclave 2026","CMIP6 projections Telangana","SSP2-4.5","SSP5-8.5","Bharti Institute of Public Policy","ISB"],"creator":{"@id":"https://telanganaclimateatlas.in/#org"},"publisher":{"@id":"https://telanganaclimateatlas.in/#org"},"citation":"Bharti Institute of Public Policy, Indian School of Business. (2026). Telangana Climate Atlas (Version 1.0) [Interactive web atlas]. https://telanganaclimateatlas.in","isAccessibleForFree":true,"inLanguage":"en-IN","temporalCoverage":"1981/2047","spatialCoverage":{"@type":"Place","name":"Telangana, India","geo":{"@type":"GeoShape","box":"15.8 77.2 19.95 81.35"}},"variableMeasured":["Pre-monsoon hot days above 40°C","Warm nights above 30°C","Monsoon rainfall","Extreme 3-day rain","Wet-bulb globe temperature","Drought years (SPEI)","Flooded area","Scheduled Caste and Tribe population share","Bank branches per lakh people","Groundwater depth","GSVA loss from warming"],"distribution":[{"@type":"DataDownload","encodingFormat":"application/pdf","name":"Key messages","contentUrl":"https://telanganaclimateatlas.in/downloads/telangana-climate-atlas-key-messages.pdf"}]}]}</script>
+<!-- /seo -->
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -24,7 +47,7 @@
 <section class="hero">
   <h1>Telangana Climate Atlas</h1>
   <p class="lede">An interactive atlas of how Telangana&rsquo;s climate has changed since 1981 and how it could change up to 2047. It also shows who is most exposed across the state&rsquo;s 620 mandals and what warming could cost the economy. Everything here is a live chart or map, not a static report.</p>
-  <p class="by">Prepared by the Bharti Institute of Public Policy, Indian School of Business. Version 1.0, December 2026.</p>
+  <p class="by">Prepared by the Bharti Institute of Public Policy, Indian School of Business, for the Telangana Climate Change Conclave. Version 1.0, December 2026.</p>
   <p class="dl"><a class="btn ghost" href="downloads/telangana-climate-atlas-key-messages.pdf" download>Key messages (PDF, 1 page)</a></p>
 </section>
 
@@ -76,9 +99,22 @@
 <dl class="terms about">
   <div><dt>Made by</dt><dd>Bharti Institute of Public Policy, Indian School of Business.</dd></div>
   <div><dt>Version</dt><dd>1.0, December 2026.</dd></div>
-  <div><dt>Suggested citation</dt><dd>Bharti Institute of Public Policy, Indian School of Business. (2026). <i>Telangana Climate Atlas</i> (Version 1.0) [Interactive web atlas]. https://heureka.quest</dd></div>
+  <div><dt>Suggested citation</dt><dd>Bharti Institute of Public Policy, Indian School of Business. (2026). <i>Telangana Climate Atlas</i> (Version 1.0) [Interactive web atlas]. <a href="https://telanganaclimateatlas.in">https://telanganaclimateatlas.in</a></dd></div>
   <div><dt>Boundaries</dt><dd>Boundaries are indicative and do not imply any official position on administrative or political limits.</dd></div>
 </dl>
+
+<h3 class="team-h">Research team</h3>
+<ul class="team">
+  <li><img src="assets/team/ashwini-chhatre.jpg" alt="" width="96" height="96" loading="lazy"><span>Ashwini Chhatre</span></li>
+  <li><img src="assets/team/jaya-prathiksha.jpg" alt="" width="96" height="96" loading="lazy"><span>Jaya Prathiksha&nbsp;G</span></li>
+  <li><img src="assets/team/abhijeet-parmar.jpg" alt="" width="96" height="96" loading="lazy"><span>Abhijeet Parmar</span></li>
+  <li><img src="assets/team/janvi-patel.jpg" alt="" width="96" height="96" loading="lazy"><span>Janvi Patel</span></li>
+  <li><img src="assets/team/anjal-prakash.jpg" alt="" width="96" height="96" loading="lazy"><span>Anjal Prakash</span></li>
+  <li><img src="assets/team/harshita.jpg" alt="" width="96" height="96" loading="lazy"><span>Harshita Prakash</span></li>
+  <li><img src="assets/team/nitesh-saini.jpg" alt="" width="96" height="96" loading="lazy"><span>Nitesh Saini</span></li>
+  <li><img src="assets/team/arshdeep.jpg" alt="" width="96" height="96" loading="lazy"><span>Arshdeep Singh</span></li>
+  <li><img src="assets/team/hammad.jpg" alt="" width="96" height="96" loading="lazy"><span>Hammad Bin Tarique</span></li>
+</ul>
 
 <section class="cta">
   <div>

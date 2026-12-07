@@ -1,0 +1,4 @@
+# one address for search engines: send the old domain and the www name to the main domain
+https://heureka.quest/*  https://telanganaclimateatlas.in/:splat  301!
+https://www.heureka.quest/*  https://telanganaclimateatlas.in/:splat  301!
+https://www.telanganaclimateatlas.in/*  https://telanganaclimateatlas.in/:splat  301!
