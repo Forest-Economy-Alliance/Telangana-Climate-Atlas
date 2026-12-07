@@ -97,7 +97,7 @@
 (function () {
   const P = window.CLIMATE.proj.hot.p, E = window.ECONOMY, last = a => a[a.length - 1], f1 = v => v.toFixed(1), pc = v => Math.abs(100 * v).toFixed(1) + "%";
   const put = (id, big, small) => { const e = document.getElementById(id); e.innerHTML = ""; const b = document.createElement("b"), s = document.createElement("span"); b.textContent = big; s.textContent = small; e.append(b, s); };
-  put("n-climate", `${f1(P.base[0])} → ${f1(P.near[0])} hot days`, `a year above 40°C, from 1985–2014 to 2027–2047 under SSP2-4.5 (${f1(P.near5[0])} under SSP5-8.5).`);
+  put("n-climate", `${f1(P.base[0])} → ${f1(P.near[0])} pre-monsoon hot days`, `a year above 40°C (March to May), from 1985–2014 to 2027–2047 under SSP2-4.5 (${f1(P.near5[0])} under SSP5-8.5).`);
   put("n-vuln", `${f1(window.VULN.p.scst[0])}%`, "of people belong to Scheduled Castes or Tribes, 2024 estimate. The share passes half in some districts.");
   put("n-econ", `${pc(last(E.ssp245.total.gap))} to ${pc(last(E.ssp585.total.gap))} lower`, "GSVA in 2046-47 than with no further warming, under SSP2-4.5 and SSP5-8.5.");
 })();

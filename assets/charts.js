@@ -33,7 +33,7 @@
   Object.entries({
     mm: [0, "mm", " mm"], days: [1, "days a year", " days"], ev: [2, "a year", " a year"], yrs: [1, "years in 20", " years"], ny: [0, "years", " years"],
     spell: [1, "days", " days"], km2: [1, "km²", " km²"], per: [1, "%", "%"],
-    r1k: [2, "per 1,000 people", " per 1,000"], rk: [1, "per 1,000 rural people", " per 1,000"], road: [2, "km per km²", " km per km²"], depth: [1, "metres below ground", " m"], idx: [1, "index", ""], lum: [1, "nW/cm²/sr per km²", ""],
+    r1k: [2, "per 1,000 people", " per 1,000"], rl: [1, "per 1 lakh people", " per lakh"], rk: [1, "per 1,000 rural people", " per 1,000"], road: [2, "km per km²", " km per km²"], depth: [1, "metres below ground", " m"], idx: [1, "index", ""], lum: [1, "nW/cm²/sr per km²", ""],
     crl: [0, "crore litres a year", " crore litres"], ha: [0, "hectares", " ha"], lha: [2, "lakh hectares", " lakh ha"], m3: [0, "m³ per hectare", " m³/ha"], lpcd: [1, "litres per person per day", " litres"], ppl: [0, "people", " people"], cnt: [0, "mandals", ""],
     rha: [0, "₹ per hectare", " per ha", "₹"], kl: [2, "₹ per 1,000 litres", "", "₹"], rcr: [1, "₹ crore a year", " crore", "₹"]
   }).forEach(([k, [d, u, a, pre = ""]]) => K[k] = { unit: () => u, u, val: v => v == null ? "Not applicable" : (v < 0 && pre ? "−" : "") + pre + IN(pre ? Math.abs(v) : v, d) + a, tick: (v, m, s) => IN(v, dec(s)) });

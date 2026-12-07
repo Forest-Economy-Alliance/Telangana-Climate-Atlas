@@ -50,13 +50,19 @@
 <li>Observed and projected figures come from different datasets and baselines. They should not be joined into one line.</li>
 <li>Observed rainfall for Nampally (Hyderabad) and Balanagar (Medchal-Malkajgiri) comes from the nearest grid point, because the source table has no value for them.</li>
 <li>The flood record covers satellite-detected events only. Short floods and floods under cloud can be missed.</li>
+<li>Drought stops in 2020 because the published Drought Atlas of India (Chuphal, Kushwaha, Aadhar and Mishra, 2024), its source, ends there. The other observed series run to 2025.</li>
+<li>WBGT is estimated in the sun with the Australian Bureau of Meteorology formula, which assumes fixed moderate sun and light wind. It cannot pick up cloudy or windy days, so it can overstate heat stress on those days.</li>
+<li>Hot days count days above a fixed 40&deg;C from March to May, the pre-monsoon season. They are not the same as India Meteorological Department heatwave declarations, which use station records and departures from normal.</li>
 </ul></div></section>
 
 <section class="sec" id="sources"><h2>Sources</h2><div class="prose"><ul>
 <li>Rainfall: CHIRPS v3 daily rainfall, Climate Hazards Center, University of California, Santa Barbara.</li>
 <li>Heat stress: WBGT and UTCI from ERA5-Land, Copernicus Climate Change Service.</li>
-<li>Drought: 4-month Standardized Precipitation-Evapotranspiration Index for September.</li>
-<li>Floods: Global Flood Database v1 (Tellman et al.), from MODIS satellite images.</li>
+<li>Heat stress method: Yan, Y., Xu, Y. and Yue, S. (2021). A high-spatial-resolution dataset of human thermal stress indices over South and East Asia (HiTiSEA). <i>Scientific Data</i>, 8, 229. <a href="https://doi.org/10.1038/s41597-021-01010-w">doi.org/10.1038/s41597-021-01010-w</a></li>
+<li>32&deg;C WBGT threshold for outdoor work: Ioannou, L. G. et al. (2017). Time-motion analysis as a novel approach for evaluating the impact of environmental heat exposure on labor loss in agriculture workers. <i>Temperature</i>, 4(3), 330-340. <a href="https://doi.org/10.1080/23328940.2017.1338210">doi.org/10.1080/23328940.2017.1338210</a></li>
+<li>Drought: Chuphal, D. S., Kushwaha, A. P., Aadhar, S. and Mishra, V. (2024). Drought Atlas of India, 1901&ndash;2020. <i>Scientific Data</i>, 11, 7. <a href="https://doi.org/10.1038/s41597-023-02856-y">doi.org/10.1038/s41597-023-02856-y</a>. 4-month Standardized Precipitation-Evapotranspiration Index for September.</li>
+<li>Floods: Global Flood Database v1 (2000&ndash;2018), Earth Engine Data Catalog, Google for Developers. <a href="https://developers.google.com/earth-engine/datasets/catalog/GLOBAL_FLOOD_DB_MODIS_EVENTS_V1">developers.google.com/earth-engine/datasets/catalog/GLOBAL_FLOOD_DB_MODIS_EVENTS_V1</a></li>
+<li>Floods paper: Tellman, B. et al. (2021). Satellite imaging reveals increased proportion of population exposed to floods. <i>Nature</i>, 596, 80-86. <a href="https://doi.org/10.1038/s41586-021-03695-w">doi.org/10.1038/s41586-021-03695-w</a></li>
 <li>Projections: Thrasher, B. et al. (2022). NASA Global Daily Downscaled Projections, CMIP6. <i>Scientific Data</i>, 9, 262. <a href="https://doi.org/10.1038/s41597-022-01393-4">doi.org/10.1038/s41597-022-01393-4</a></li>
 <li>Boundaries: Survey of India sub-districts (620 mandals).</li>
 </ul></div></section>

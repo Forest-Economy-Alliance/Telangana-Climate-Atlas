@@ -37,7 +37,7 @@
   function obsText(k) {
     const M = OBS[k], q = D.obs[k].p, a = q.a[place], b = q.b[place];
     const how = M.sk ? "on average across the area" : M.avg ? "average of the 20 years" : "median of the 20 years";
-    const from = /^(wbgt|utci)/.test(k) ? "ERA5-Land, 0.1° grid" : /^dr/.test(k) && k !== "dry" ? "SPEI, 0.05° grid" : "CHIRPS v3, 0.05° grid";
+    const from = /^(wbgt|utci)/.test(k) ? "ERA5-Land, 0.1° grid" : /^dr/.test(k) && k !== "dry" ? "Drought Atlas of India (Chuphal et al., 2024), 0.05° grid" : "CHIRPS v3, 0.05° grid";
     return `${nm()}: ${v(M.kind, a)} in 1981–2000 and ${v(M.kind, b)} in 2001–2020 (${how}). Observed, ${from}.`;
   }
   body.append(h("h2", "part", "What has been observed"));
@@ -114,8 +114,8 @@
     const rainBox = box("Monsoon rainfall, projected change", chg(R.near[place]),
       `June to September total, 2027–2047 against 1985–2014 (SSP2-4.5). SSP5-8.5: ${chg(R.near5[place])}. Model levels: ${v("mm", b)} in 1985–2014 to ${v("mm", R.near[place])} (SSP2-4.5) and ${v("mm", R.near5[place])} (SSP5-8.5), 0.25° grid.`);
     rainBox.append(h("div", "d note", "Projected change is measured against the 1985–2014 CMIP6 baseline (0.25°), not directly against observed CHIRPS v3 rainfall (0.05°)."));
-    $("stats").replaceChildren(box("Hot days, above 40°C", ...P("hot")), box("Warm nights, above 30°C", ...P("warm")), rainBox,
-      box("Summer days with dangerous heat for outdoor work (WBGT above 32°C)", v("days", o.b[place]), `observed in 2001–2020 (median year), from ${v("days", o.a[place])} in 1981–2000.`));
+    $("stats").replaceChildren(box("Pre-monsoon hot days, above 40°C", ...P("hot")), box("Warm nights, above 30°C", ...P("warm")), rainBox,
+      box("Summer days with dangerous heat for outdoor work (daily peak WBGT in the sun above 32°C)", v("days", o.b[place]), `observed in 2001–2020 (median year), from ${v("days", o.a[place])} in 1981–2000.`));
   }
 
   // ---------- place picker and contents

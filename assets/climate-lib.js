@@ -6,9 +6,9 @@
 
   // ---------- observed. kind: unit of a period value; sk: unit of the yearly value, when it differs
   const OBS = {
-    wbgt: { name: "Wet-bulb globe temperature (WBGT)", kind: "temp", ...heat, def: "Average over March to May. WBGT combines heat, humidity, sun and wind." },
-    wbgt28: { name: "Days with WBGT above 28°C", kind: "days", ...heat, def: "Days from March to May. At this level heavy outdoor work needs rest breaks (ISO 7243)." },
-    wbgt32: { name: "Days with WBGT above 32°C", kind: "days", ...heat, def: "Days from March to May. At this level heavy outdoor work becomes dangerous." },
+    wbgt: { name: "Wet-bulb globe temperature (WBGT) in the sun", kind: "temp", ...heat, def: "Average of daily WBGT in the sun over March to May. WBGT combines heat, humidity, sun and wind. The day counts below use each day’s peak, so they can be high even where this average is below 30°C." },
+    wbgt28: { name: "Days with WBGT in the sun above 28°C", kind: "days", ...heat, def: "Days from March to May when the daily peak WBGT in the sun passes 28°C. At this level heavy outdoor work needs rest breaks (ISO 7243)." },
+    wbgt32: { name: "Days with WBGT in the sun above 32°C", kind: "days", ...heat, def: "Days from March to May when the daily peak WBGT in the sun passes 32°C. At this level heavy outdoor work becomes dangerous (Ioannou et al., 2017)." },
     utci: { name: "Feels-like heat in the sun (UTCI)", kind: "temp", ...heat, def: "Universal Thermal Climate Index, outdoors in the sun, average over March to May." },
     utcis: { name: "Feels-like heat in the shade (UTCI)", kind: "temp", ...heat, def: "Universal Thermal Climate Index without direct sun, average over March to May." },
     utci38: { name: "Days with UTCI above 38°C", kind: "days", ...heat, def: "Days from March to May with very strong heat stress, outdoors in the sun." },
@@ -28,7 +28,7 @@
   };
   // ---------- projected
   const PROJ = {
-    hot: { name: "Hot days", kind: "days", ...heat, def: "Days with a maximum temperature above 40°C, March to May." },
+    hot: { name: "Pre-monsoon hot days", kind: "days", ...heat, def: "Days with a maximum temperature above 40°C, March to May." },
     vhot: { name: "Very hot days", kind: "days", ...heat, avg: 1, def: "Days with a maximum temperature above 45°C, March to May." },
     warm: { name: "Warm nights", kind: "days", ...heat, def: "Days with a minimum temperature above 30°C, March to May." },
     rain: { name: "Monsoon rainfall", kind: "mm", ...rain, def: "Total rain from June to September." },
@@ -40,8 +40,8 @@
     near5: { name: "2027–2047, SSP5-8.5", color: C.ssp585 }
   };
   const SRC = {
-    heat: "Source: ERA5-Land, 0.1° grid, 1981 to 2025.", rain: "Source: CHIRPS v3, 0.05° grid, 1981 to 2025.", dr: "Source: 4-month SPEI for September, 0.05° grid, 1981 to 2020.",
-    flood: "Source: Global Flood Database v1 (MODIS satellite, 250 m), 2000 to 2018.",
+    heat: "Source: ERA5-Land, 0.1° grid, 1981 to 2025; indices computed following HiTiSEA (Yan et al., 2021).", rain: "Source: CHIRPS v3, 0.05° grid, 1981 to 2025.", dr: "Source: Drought Atlas of India (Chuphal, Kushwaha, Aadhar and Mishra, 2024): 4-month SPEI for September, 0.05° grid, 1981 to 2020.",
+    flood: "Source: Global Flood Database v1 (Tellman et al., 2021; MODIS satellite, 250 m), 2000 to 2018.",
     proj: "Source: NASA NEX-GDDP-CMIP6, median of 15 models, 0.25° grid (about 27 km), so neighbouring mandals often share a value."
   };
   const srcOf = k => /^(wbgt|utci)/.test(k) ? SRC.heat : /^dr/.test(k) && k !== "dry" ? SRC.dr : SRC.rain;
